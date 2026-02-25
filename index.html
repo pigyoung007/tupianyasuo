@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>图片压缩 - 在线压缩 PNG、JPG</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 主容器：居中、最大宽度、内边距 -->
+  <div class="app">
+    <!-- 顶部标题区 -->
+    <header class="header">
+      <h1 class="title">图片压缩</h1>
+      <p class="subtitle">上传图片，调节质量，一键压缩并下载。所有处理均在本地完成，保护隐私。</p>
+    </header>
+
+    <!-- 上传区域：支持点击与拖拽 -->
+    <section class="upload-section">
+      <div class="upload-zone" id="uploadZone">
+        <input type="file" id="fileInput" class="file-input" accept="image/png,image/jpeg,image/jpg,image/webp,image/gif" />
+        <div class="upload-placeholder" id="uploadPlaceholder">
+          <span class="upload-icon">↑</span>
+          <span class="upload-text">点击或拖拽图片到此处上传</span>
+          <span class="upload-hint">支持 PNG、JPG、WebP、GIF</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 压缩控制区：质量滑块 -->
+    <section class="control-section" id="controlSection" aria-hidden="true">
+      <div class="control-card">
+        <label class="control-label" for="qualitySlider">
+          <span>压缩质量</span>
+          <span class="quality-value" id="qualityValue">80%</span>
+        </label>
+        <input type="range" id="qualitySlider" class="quality-slider" min="1" max="100" value="80" />
+        <p class="control-hint">质量越低，文件越小，画质会有所下降。建议 70–90 之间。</p>
+      </div>
+    </section>
+
+    <!-- 预览区：原图与压缩图并排，含尺寸与文件大小 -->
+    <section class="preview-section" id="previewSection" aria-hidden="true">
+      <div class="preview-grid">
+        <!-- 原图预览卡片 -->
+        <div class="preview-card">
+          <h3 class="preview-title">原图</h3>
+          <div class="preview-wrap">
+            <img id="originalPreview" class="preview-img" alt="原图预览" />
+          </div>
+          <div class="preview-meta">
+            <span class="meta-size" id="originalDimensions">— × —</span>
+            <span class="meta-filesize" id="originalFilesize">—</span>
+          </div>
+        </div>
+        <!-- 压缩图预览卡片 -->
+        <div class="preview-card">
+          <h3 class="preview-title">压缩后 (JPEG)</h3>
+          <div class="preview-wrap">
+            <img id="compressedPreview" class="preview-img" alt="压缩后预览" />
+          </div>
+          <div class="preview-meta">
+            <span class="meta-size" id="compressedDimensions">— × —</span>
+            <span class="meta-filesize" id="compressedFilesize">—</span>
+          </div>
+          <div class="preview-actions">
+            <button type="button" class="btn btn-primary" id="downloadBtn" disabled>下载压缩图</button>
+          </div>
+        </div>
+      </div>
+      <!-- 压缩节省提示 -->
+      <div class="savings" id="savings" aria-hidden="true"></div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

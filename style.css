@@ -1,0 +1,333 @@
+/* ============================================
+   图片压缩 - 苹果风格样式
+   使用系统字体、留白、圆角与柔和阴影
+   ============================================ */
+
+/* 基础与变量 */
+:root {
+  /* 苹果系色彩：浅灰背景、深色文字、蓝色强调 */
+  --bg-page: #f5f5f7;
+  --bg-card: #ffffff;
+  --text-primary: #1d1d1f;
+  --text-secondary: #6e6e73;
+  --accent: #0071e3;
+  --accent-hover: #0077ed;
+  --border: rgba(0, 0, 0, 0.08);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --radius: 12px;
+  --radius-lg: 18px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.47;
+  color: var(--text-primary);
+  background: var(--bg-page);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 主容器：居中、最大宽度、内边距 */
+.app {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+}
+
+/* ========== 顶部标题区 ========== */
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.title {
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.subtitle {
+  font-size: 19px;
+  color: var(--text-secondary);
+  font-weight: 400;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* ========== 上传区域 ========== */
+.upload-section {
+  margin-bottom: 32px;
+}
+
+.upload-zone {
+  position: relative;
+  background: var(--bg-card);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-lg);
+  padding: 56px 32px;
+  text-align: center;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.upload-zone:hover,
+.upload-zone.drag-over {
+  border-color: var(--accent);
+  background: rgba(0, 113, 227, 0.04);
+  box-shadow: var(--shadow-sm);
+}
+
+.file-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.upload-placeholder {
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.upload-icon {
+  font-size: 48px;
+  color: var(--text-secondary);
+  opacity: 0.8;
+}
+
+.upload-text {
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.upload-hint {
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+/* ========== 压缩控制区 ========== */
+.control-section {
+  margin-bottom: 32px;
+}
+
+.control-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+.control-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 17px;
+  font-weight: 500;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+}
+
+.quality-value {
+  font-weight: 600;
+  color: var(--accent);
+  min-width: 48px;
+  text-align: right;
+}
+
+/* 滑块：苹果风格 */
+.quality-slider {
+  width: 100%;
+  height: 6px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--border);
+  border-radius: 3px;
+  margin-bottom: 12px;
+}
+
+.quality-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: none;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.quality-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+}
+
+.quality-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: none;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+}
+
+.control-hint {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* ========== 预览区 ========== */
+.preview-section {
+  margin-bottom: 24px;
+}
+
+.preview-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.preview-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.preview-title {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+  align-self: flex-start;
+}
+
+.preview-wrap {
+  width: 100%;
+  min-height: 200px;
+  max-height: 360px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg-page);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.preview-img {
+  max-width: 100%;
+  max-height: 320px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.preview-meta {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+.preview-actions {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* 主按钮：苹果蓝 */
+.btn {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 500;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 980px;
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 压缩节省提示 */
+.savings {
+  margin-top: 20px;
+  padding: 16px 20px;
+  background: rgba(0, 113, 227, 0.08);
+  border-radius: var(--radius);
+  font-size: 15px;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.savings strong {
+  color: var(--accent);
+}
+
+/* ========== 响应式：小屏时预览改为上下排列 ========== */
+@media (max-width: 768px) {
+  .app {
+    padding: 32px 16px 48px;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+
+  .subtitle {
+    font-size: 17px;
+  }
+
+  .upload-zone {
+    padding: 40px 20px;
+  }
+
+  .preview-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .preview-wrap {
+    max-height: 280px;
+  }
+
+  .preview-img {
+    max-height: 260px;
+  }
+}
